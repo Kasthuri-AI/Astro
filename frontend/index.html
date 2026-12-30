@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jothidam</title>
+<meta name="description" content="Horoscope, marriage matching and star matching in the South Indian way, in Telugu and English.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind+Guntur:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/ux.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="splash" aria-hidden="true"><div class="tower"><i></i><i></i><i></i><i></i><i></i><i></i></div><b>జ్యోతిషం</b></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="offline" class="offline" role="alert" hidden><span id="offline-msg"></span><button class="btn sm" type="button" id="offline-retry">Retry</button></div>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button id="totop" class="totop" type="button" aria-label="Back to top" hidden>&#8593;</button>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Jothidam home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l3 5h-6z" fill="#FFB400"/><rect x="14" y="7" width="12" height="5" fill="#D4213D"/><rect x="11" y="12" width="18" height="6" fill="#007C89"/><rect x="8" y="18" width="24" height="7" fill="#E94A80"/><rect x="5" y="25" width="30" height="8" fill="#FFB400"/><rect x="16" y="27" width="8" height="6" fill="#17203A"/><rect x="2" y="33" width="36" height="4" fill="#17203A"/></svg>
+      <span>Jothidam<small class="ta">జ్యోతిషం</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+    <nav class="links" id="links" aria-label="Main">
+      <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+      <a href="#home" data-nav="home" data-i18n="nav.home">Home</a>
+      <a href="#jathagam" data-nav="jathagam" data-i18n="nav.horoscope">Horoscope</a>
+      <a href="#matching" data-nav="matching" data-i18n="nav.matching">Marriage Matching</a>
+      <a href="#star-matching" data-nav="star-matching" data-i18n="nav.star">Star Matching</a>
+      <a href="#methods" data-nav="methods" data-i18n="nav.methods">Methods</a>
+      <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="te" aria-pressed="true" class="ta">తెలుగు</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="hero" id="hero">
+    <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="scrim"></div>
+    <div class="wrap" style="height:100%">
+      <div class="copy">
+        <span class="tam">జాతకం · పొంతన · దశ</span>
+        <h1><span data-i18n="hero.a">Read your stars</span><em data-i18n="hero.b">the South Indian way.</em></h1>
+        <p class="lead" data-i18n="hero.lead">Make a jathakam with the Rasi and Navamsa charts, check Dasa Porutham and Ashtakoota for a marriage, and see it all turn in 3D.</p>
+        <div class="cta">
+          <a class="btn red" href="#jathagam" data-i18n="cta.make">Make my jathakam</a>
+          <a class="btn gold" href="#matching" data-i18n="cta.match">Match two horoscopes</a>
+        </div>
+      </div>
+    </div>
+    <div class="diyas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="band"></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+  <div class="wrap band-sec">
+    <div class="sec-head reveal"><span class="tag">మూడు సాధనాలు</span><h2>Three tools, one sky</h2><p>Every result is shown on screen with a 3D view you can turn. Tap a tool to start with sample details already filled in.</p></div>
+    <div class="tiles reveal">
+      <a class="tile t1" href="#jathagam" data-tilt>
+        <h3 data-i18n="nav.horoscope">Horoscope</h3><p>Rasi and Navamsa charts in the South Indian square, nine planets with star, pada and KP sub-lord, and the Vimshottari dasa.</p>
+        <div class="art"><div class="mini"><i></i><i class="h"></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="btn sm go" data-i18n="common.open">Open</span>
+      </a>
+      <a class="tile t2" href="#matching" data-tilt>
+        <h3 data-i18n="nav.matching">Marriage Matching</h3><p>Full matching from birth details: 36-point Ashtakoota, 12 Porutham, Kuja and Nadi dosha, and the KP check of the 7th house.</p>
+        <div class="art"><div class="rings"><b></b><b></b></div></div>
+        <span class="btn sm go" data-i18n="common.open">Open</span>
+      </a>
+      <a class="tile t3" href="#star-matching" data-tilt>
+        <h3 data-i18n="nav.star">Star Matching</h3><p>Know only the nakshatra? Pick both stars and padas and see the 12 Porutham as flip tiles, with the reason for each.</p>
+        <div class="art"><div class="gems" id="gems"></div></div>
+        <span class="btn sm go" data-i18n="common.open">Open</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap daily-wrap">
+    <div class="sec-head reveal"><span class="tag">నేటి పంచాంగం</span><h2>Daily Panchangam</h2><p>Daily Panchang details and sunrise-based time windows for your selected city.</p></div>
+    <div class="panch-toolbar">
+      <label for="panch-city">Select city / నగరం</label>
+      <select id="panch-city"><option value="Bengaluru">Bengaluru</option></select>
+      <span id="panch-date" class="panch-date">Loading today's Panchangam…</span>
+    </div>
+    <div class="panch-grid" id="panch-grid" aria-live="polite">
+      <div class="panch-card"><small>తిథి · Tithi</small><b id="p-tithi">Loading…</b></div>
+      <div class="panch-card"><small>వారం · Vara</small><b id="p-vara">—</b></div>
+      <div class="panch-card"><small>నక్షత్రం · Nakshatram</small><b id="p-nak">—</b></div>
+      <div class="panch-card"><small>యోగం · Yogam</small><b id="p-yoga">—</b></div>
+      <div class="panch-card"><small>కరణం · Karanam</small><b id="p-karana">—</b></div>
+      <div class="panch-card"><small>చంద్ర రాశి · Moon sign</small><b id="p-moon">—</b></div>
+      <div class="panch-card"><small>సూర్య రాశి · Sun sign</small><b id="p-sun">—</b></div>
+      <div class="panch-card"><small>సూర్యోదయం · Sunrise</small><b id="p-rise">—</b></div>
+      <div class="panch-card"><small>సూర్యాస్తమయం · Sunset</small><b id="p-set">—</b></div>
+      <div class="panch-card time"><small>రాహుకాలం · Rahu Kalam</small><b id="p-rahu">—</b></div>
+      <div class="panch-card time"><small>యమగండం · Yamagandam</small><b id="p-yama">—</b></div>
+      <div class="panch-card time"><small>గుళిక కాలం · Gulika Kalam</small><b id="p-gulika">—</b></div>
+      <div class="panch-card time"><small>అభిజిత్ ముహూర్తం · Abhijit</small><b id="p-abhijit">—</b></div>
+      <div class="panch-card time"><small>దుర్ముహూర్తం · Durmuhurtham</small><b id="p-dur">—</b></div>
+    </div>
+    <p class="panch-note"><span id="p-note">Panchang timings. Follow a trusted local Panchangam for ritual decisions.</span> <a id="p-source" href="https://kaalsetu.com/developers" target="_blank" rel="noopener">Panchang source &amp; methodology</a>.</p>
+  </div>
+  <div class="wrap horoscope-daily">
+    <div class="sec-head reveal"><span class="tag">రోజువారీ రాశి ఫలాలు</span><h2>Daily Rashi Phalalu</h2><p>General traditional-style reflections for all twelve Rashis. For guidance and reflection, not certainty.</p></div>
+    <div class="rashi-grid" id="rashi-grid"></div>
+    <div class="sec-head kuta-guide-head"><span class="tag">ద్వాదశ కూట ఫలితాలు</span><h2>Dwadasha Kuta Phalithalu</h2><p>What each of the twelve Telugu Poruthams traditionally examines.</p></div>
+    <div class="kuta-guide" id="kuta-guide"></div>
+  </div>
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="sec-head reveal"><span class="tag">నేటి ఆకాశం</span><h2>Today's planetary positions</h2><p>Calculated using the project's Lahiri ephemeris.</p></div>
+    <div class="today reveal">
+      <div class="l"><h3 data-i18n="td.panch">Panchangam</h3><div class="big ta" id="td-nak">-</div><dl><dt>Moon in</dt><dd id="td-rasi">-</dd><dt>Tithi</dt><dd id="td-tithi">-</dd><dt>Date</dt><dd id="td-date">-</dd></dl></div>
+      <div class="r"><h3 style="font-size:1.5rem" data-i18n="td.planets">Planets right now</h3><div class="chips" id="td-chips"></div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="feat reveal">
+      <div><h4>Lahiri and KP</h4><p>Switch the ayanamsa for each chart. KP shows star lord and sub-lord for every planet.</p></div>
+      <div><h4>27 stars, 12 Porutham</h4><p>Dina, Gana, Mahendra, Stree Deergha, Yoni, Rasi, Rasi Adhipathi, Vasya, Rajju, Vedha, Nadi and Papa Samyam.</p></div>
+      <div><h4>Telugu and English</h4><p>Chart labels, star names and rasi names in Telugu or English with one switch in the menu.</p></div>
+      <div><h4>Nothing to install</h4><p>All calculation runs on this page. Your birth details never leave your device.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JATHAGAM -->
+<section class="page" id="p-jathagam" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">జాతకం</span><h1 data-i18n="nav.horoscope">Horoscope</h1><p>Enter the birth details to see the Rasi and Navamsa charts, planet table, dasa periods and doshas.</p></div></div>
+  <div class="wrap" style="padding-top:40px">
+    <form class="panel" id="jg-form" autocomplete="off">
+      <h3>Birth details <span class="sample-note" id="jg-sample">Sample filled in</span></h3>
+      <div id="jg-fields"></div>
+      <div class="row-end">
+        <button class="btn red" type="submit" data-i18n="btn.generate">Generate jathakam</button>
+        <button class="btn" type="button" id="jg-use" data-i18n="btn.sample">Use sample</button>
+        <button class="btn" type="button" id="jg-reset" data-i18n="btn.reset">Reset</button>
+        <span class="seg-note">Time is Indian Standard Time.</span>
+      </div>
+    </form>
+
+    <div class="result" id="jg-result" hidden>
+      <div class="summary">
+        <div class="stage"><canvas id="jg-canvas" aria-label="3D zodiac wheel with the planets at their birth positions"></canvas><span class="cap" data-i18n="ui.drag">Drag to turn the sky</span></div>
+        <div class="info">
+          <div><span class="tag" id="jg-sub"></span><h2 id="jg-name"></h2></div>
+          <div class="facts" id="jg-facts"></div>
+          <p class="seg-note" id="jg-meta"></p>
+          <div><button class="btn sm" type="button" id="jg-copy" data-i18n="btn.copy">Copy summary</button></div>
+        </div>
+      </div>
+      <div class="charts">
+        <div class="chartbox"><h3 data-i18n="r.rasichart">Rasi chart</h3><div id="jg-rasi"></div></div>
+        <div class="chartbox"><h3 data-i18n="r.navchart">Navamsa chart</h3><div id="jg-nav"></div></div>
+      </div>
+      <div><div class="h3-row"><h3 data-i18n="r.positions">Planet positions</h3><span id="jg-ayanl"></span></div><div class="tablewrap"><table id="jg-table"></table></div></div>
+      <div><div class="h3-row"><h3 data-i18n="r.dasha">Vimshottari dasa</h3><span>Hover a block for dates</span></div><div class="dasha" id="jg-dasha"></div><div class="antar" id="jg-antar"></div></div>
+      <div><div class="h3-row"><h3 data-i18n="r.doshas">Doshas</h3></div><div class="cards" id="jg-dosha"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARRIAGE MATCHING -->
+<section class="page" id="p-matching" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">వివాహ పొంతన</span><h1 data-i18n="nav.matching">Marriage Matching</h1><p>Enter both birth details. You get the 36-point Ashtakoota, the 12 Porutham, doshas and a KP check of the 7th house.</p></div></div>
+  <div class="wrap" style="padding-top:40px">
+    <form id="mm-form" autocomplete="off">
+      <div class="two">
+        <div class="panel"><h3>Bride <span class="sample-note">Sample</span></h3><div id="br-fields"></div></div>
+        <div class="panel"><h3>Groom <span class="sample-note">Sample</span></h3><div id="gm-fields"></div></div>
+      </div>
+      <div class="row-end">
+        <button class="btn red" type="submit" data-i18n="btn.check">Check matching</button>
+        <button class="btn" type="button" id="mm-use" data-i18n="btn.samples">Use samples</button>
+        <button class="btn" type="button" id="mm-swap" data-i18n="btn.swap">Swap</button>
+        <button class="btn" type="button" id="mm-reset" data-i18n="btn.reset">Reset</button>
+        <span class="seg-note">Matching results are organised into three tabs.</span>
+      </div>
+    </form>
+    <div class="result" id="mm-result" hidden>
+      <div class="mm-tabs" role="tablist" aria-label="Matchmaking results">
+        <button class="mm-tab active" type="button" role="tab" aria-selected="true" data-mm-tab="overview">Overview</button>
+        <button class="mm-tab" type="button" role="tab" aria-selected="false" data-mm-tab="kutas">Kutas</button>
+        <button class="mm-tab" type="button" role="tab" aria-selected="false" data-mm-tab="dosha">Dosha &amp; Pariharam</button>
+      </div>
+      <section class="mm-panel active" data-mm-panel="overview">
+      <div class="summary">
+        <div class="stage"><canvas id="mm-canvas" aria-label="3D wheel of the 12 porutham gems around the couple"></canvas><span class="cap" data-i18n="ui.gold">Gold gems are matches</span></div>
+        <div class="info">
+          <h2 id="mm-names"></h2>
+          <div class="scorebar">
+            <div class="ring ashta"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="72"/><circle class="fg" id="mm-ring" cx="85" cy="85" r="72" stroke-dasharray="452.4" stroke-dashoffset="452.4"/></svg><div class="num"><b id="mm-score">0</b><small>overall match %</small></div></div>
+            <div class="ring por"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="72"/><circle class="fg" id="mm-ring2" cx="85" cy="85" r="72" style="stroke:var(--peacock)" stroke-dasharray="452.4" stroke-dashoffset="452.4"/></svg><div class="num"><b id="mm-pscore">0</b><small>Ashtakoota / 36</small></div></div>
+          </div>
+          <p class="verdict" id="mm-verdict"></p>
+          <div id="mm-flags"></div>
+          
+        </div>
+      </div>
+      </section>
+      <section class="mm-panel" data-mm-panel="kutas">
+        <div class="kuta-columns">
+          <div class="kuta-side additional-kutas">
+            <div class="h3-row"><h3>అదనపు కూటాలు · Additional Kutas</h3><span>Ashtakoota · 8 checks · 36 points</span></div>
+            <div class="kootas" id="mm-kootas"></div>
+          </div>
+          <div class="kuta-side main-kutas">
+            <div class="h3-row"><h3>12 ప్రధాన కూటాలు · Main Telugu Kutas</h3><span>Dasa Porutham · 12 checks</span></div>
+            <div class="pgrid" id="mm-pgrid"></div>
+          </div>
+        </div>
+        <p class="notice">Main Porutham percentage and additional Ashtakoota score are displayed separately. These traditional calculations are informational and should be reviewed by a qualified astrologer.</p>
+      </section>
+      <section class="mm-panel" data-mm-panel="dosha">
+        <div><div class="h3-row"><h3 data-i18n="m.doshakp">Doshas and KP check</h3></div><div class="cards" id="mm-dosha"></div></div>
+        <div class="pariharam-note"><h3>Pariharam / Remedies</h3><p>Specific remedies must be confirmed by Sir for each applicable Dosha. No unverified remedy is prescribed by this calculator.</p></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- STAR MATCHING -->
+<section class="page" id="p-star-matching" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">నక్షత్ర పొంతన</span><h1 data-i18n="nav.star">Star Matching</h1><p>Only the birth star is known? Choose the nakshatra and pada for both and see the 12 Porutham.</p></div></div>
+  <div class="wrap" style="padding-top:40px">
+    <form id="st-form" class="stars-form" autocomplete="off">
+      <div class="two">
+        <div class="panel"><h3 data-i18n="f.bstar">Bride's star</h3><div class="fgrid"><div class="f"><label for="st-bn" data-i18n="f.nak">Nakshatra</label><select id="st-bn"></select></div><div class="f"><label for="st-bp" data-i18n="f.pada">Pada</label><select id="st-bp"></select></div></div></div>
+        <div class="panel"><h3 data-i18n="f.gstar">Groom's star</h3><div class="fgrid"><div class="f"><label for="st-gn" data-i18n="f.nak">Nakshatra</label><select id="st-gn"></select></div><div class="f"><label for="st-gp" data-i18n="f.pada">Pada</label><select id="st-gp"></select></div></div></div>
+      </div>
+      <div class="row-end"><button class="btn teal" type="submit" data-i18n="btn.matchstars">Match stars</button><span class="seg-note">Papa Samyam needs the full birth charts, so it is shown as not checked here.</span></div>
+    </form>
+    <div class="result" id="st-result" hidden>
+      <div class="summary">
+        <div class="stage"><canvas id="st-canvas" aria-label="3D wheel of the 12 porutham gems"></canvas><span class="cap" data-i18n="ui.gold">Gold gems are matches</span></div>
+        <div class="info">
+          <h2 id="st-names"></h2>
+          <div class="scorebar"><div class="ring"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="72"/><circle class="fg" id="st-ring" cx="85" cy="85" r="72" style="stroke:var(--peacock)" stroke-dasharray="452.4" stroke-dashoffset="452.4"/></svg><div class="num"><b id="st-score">0</b><small id="st-of">of 11 poruthams</small></div></div></div>
+          <p class="verdict" id="st-verdict"></p><div id="st-flags"></div>
+        </div>
+      </div>
+      <div class="pgrid" id="st-pgrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section class="page" id="p-methods" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">పద్ధతులు</span><h1 data-i18n="nav.methods">Methods</h1><p>What the calculator does, in plain words.</p></div></div>
+  <div class="wrap" style="padding-top:40px"><div class="acc reveal">
+    <details open><summary>Sidereal zodiac and Lahiri ayanamsa</summary><div class="body"><p>South Indian astrology uses the sidereal zodiac, which is fixed to the stars. The planets' tropical longitudes are reduced by the ayanamsa, the gap between the two zodiacs. The default is Lahiri (Chitrapaksha), about 23°51' in the year 2000 and growing by roughly 50 seconds a year.</p></div></details>
+    <details><summary>South Indian chart</summary><div class="body"><p>The twelve signs stay in fixed boxes around the square: Meenam at top left, then Mesham, Vrushabham and Mithunam across the top, Karkatakam, Simham and Kanya down the right side, and so on round. The box of the Lagna (ascendant) is marked with a slash and the label ల.</p></div></details>
+    <details><summary>Nakshatra, pada and Vimshottari dasa</summary><div class="body"><p>The zodiac holds 27 nakshatras of 13°20', each split into four padas. The Moon's nakshatra at birth sets the first dasa lord, and the part of the star already crossed sets how much of that dasa is left. The nine dasas run Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19 and Mercury 17 years.</p></div></details>
+    <details><summary>KP method</summary><div class="body">
+      <p>Krishnamurti Paddhati splits every nakshatra into nine unequal parts in the same proportion as the dasa years. The planet ruling a part is its sub-lord.</p>
+      <ul><li>Each planet is read through its sign lord, star lord and sub-lord.</li><li>For marriage, the sub-lord of the 7th cusp is checked. If it signifies the houses 2, 7 and 11, marriage is indicated.</li><li>This site uses the KP ayanamsa, about 6' less than Lahiri, when you choose KP, and equal houses from the Lagna in place of Placidus cusps.</li></ul></div></details>
+    <details><summary>Ashtakoota: 36 points</summary><div class="body"><p>Eight factors taken from the Moon sign and star of each partner: Varna 1, Vashya 2, Tara 3, Yoni 4, Graha Maitri 5, Gana 6, Bhakoot 7 and Nadi 8. Eighteen points is the usual minimum, and 24 or more is read as good.</p></div></details>
+    <details><summary>Dasa Porutham: the 12 checks</summary><div class="body"><p>The Telugu and South Indian custom looks at the birth stars of both partners. This site checks:</p>
+      <ul><li><b>Dina:</b> daily well-being</li><li><b>Gana:</b> temperament</li><li><b>Mahendra:</b> children and family growth</li><li><b>Stree Deergha:</b> the bride's long-term welfare</li><li><b>Yoni:</b> physical and emotional harmony</li><li><b>Rasi:</b> family lineage</li><li><b>Rasi Adhipathi:</b> friendship of the Moon-sign lords</li><li><b>Vasya:</b> mutual attraction</li><li><b>Rajju:</b> longevity of the marriage</li><li><b>Vedha:</b> absence of afflicting star pairs</li><li><b>Nadi:</b> health of the couple and children</li><li><b>Papa Samyam:</b> balance of malefic planets in both charts</li></ul>
+      <p>Rajju and Vedha are treated as the two checks that should not fail.</p></div></details>
+    <details><summary>Kuja (Mangal) and Kaal Sarpa dosham</summary><div class="body"><p>Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house from the Lagna is marked as Kuja dosham. If both partners have it, it is read as balanced. Kaal Sarpa is marked when all seven planets lie on one side of the Rahu-Ketu axis.</p></div></details>
+    <details><summary>Accuracy</summary><div class="body"><p>Planet positions use a compact built-in ephemeris, good to about a degree for the Moon and a fraction of a degree for the others. This is enough for signs and stars, but a Moon close to a star boundary should be confirmed with a full ephemeris and your family astrologer.</p></div></details>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">మా గురించి</span><h1 data-i18n="about.h">About Jothidam</h1><p>A modern home for the Telugu horoscope tradition.</p></div></div>
+  <div class="wrap" style="padding-top:40px">
+    <div class="about-grid reveal">
+      <div><h3>Built for families</h3><p>Matching a horoscope is a family decision. Every result lists the reason behind each tick and cross, so elders and couples can read it together.</p></div>
+      <div><h3>Tradition first</h3><p>Rasi and Navamsa in the South Indian square, Dasa Porutham, Telugu names throughout, and the KP method for those who follow it.</p></div>
+      <div><h3>Private by design</h3><p>Calculation runs in your browser. Names and birth details are not stored or sent anywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="p-contact" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">సంప్రదించండి</span><h1 data-i18n="nav.contact">Contact</h1><p>Ask about a consultation or a feature.</p></div></div>
+  <div class="wrap" style="padding-top:40px;max-width:760px;margin:0 auto">
+    <form class="panel" id="ct-form">
+      <div class="fgrid">
+        <div class="f"><label for="ct-name" data-i18n="f.name">Name</label><input id="ct-name" required></div>
+        <div class="f"><label for="ct-mail">Email</label><input id="ct-mail" type="email" required></div>
+        <div class="f wide"><label for="ct-msg">Message</label><textarea id="ct-msg" required></textarea></div>
+      </div>
+      <div class="row-end"><button class="btn red" type="submit" data-i18n="btn.send">Send message</button></div>
+      <div class="ok-msg" id="ct-ok" hidden>This is a preview form and is not connected to a mailbox yet, so nothing was sent.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#home"><span>Jothidam</span></a><p>Horoscope and marriage matching in the South Indian tradition.</p></div>
+    <div><a href="#jathagam" data-i18n="nav.horoscope">Horoscope</a><a href="#matching" data-i18n="nav.matching">Marriage Matching</a><a href="#star-matching" data-i18n="nav.star">Star Matching</a></div>
+    <div><a href="#methods" data-i18n="nav.methods">Methods</a><a href="#about" data-i18n="nav.about">About</a><a href="#contact" data-i18n="nav.contact">Contact</a></div>
+  </div>
+</footer>
+
+
+<!-- Three.js is loaded from a CDN. For offline use, save it as frontend/vendor/three.min.js (see README). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="var s=document.createElement('script');s.src='vendor/three.min.js';document.head.appendChild(s)"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

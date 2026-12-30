@@ -1,0 +1,13 @@
+{
+  "name": "jothidam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "South Indian horoscope, marriage matching and star matching. Separate frontend and backend.",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "api": "SERVE_FRONTEND=false node backend/src/server.js",
+    "test": "npm --prefix backend test"
+  },
+  "engines": { "node": ">=18" }
+}

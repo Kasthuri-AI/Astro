@@ -1,0 +1,46 @@
+/* ===== motion ===== */
+@keyframes pageIn{from{opacity:.001;transform:translateY(14px)}}
+@keyframes rise{from{opacity:.001;transform:translateY(28px)}}
+@keyframes pop{from{opacity:.001;transform:translateY(16px) scale(.92)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+@keyframes shine{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes twinkle{0%,100%{opacity:.9}50%{opacity:.35}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.page:not([hidden]){animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both}
+.hero .copy>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .copy>*:nth-child(2){animation-delay:.12s}.hero .copy>*:nth-child(3){animation-delay:.26s}.hero .copy>*:nth-child(4){animation-delay:.4s}
+.hero::before{content:"";position:absolute;width:980px;height:980px;left:74%;top:46%;margin:-490px 0 0 -490px;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,190,40,.3) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 64%);mask:radial-gradient(circle,#000 0,transparent 64%);animation:spin 90s linear infinite}
+.cloud{position:absolute;left:0;height:46px;width:190px;border-radius:999px;background:rgba(255,255,255,.75);filter:blur(1px);pointer-events:none;animation:drift 70s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:70px;height:70px;left:30px;top:-30px}.cloud::after{width:90px;height:90px;left:80px;top:-44px}
+.cloud.c1{top:12%;animation-duration:80s}.cloud.c2{top:30%;transform:scale(.7);animation-duration:110s;animation-delay:-50s;opacity:.7}.cloud.c3{top:6%;animation-duration:140s;animation-delay:-90s;transform:scale(.55)}
+.brand svg{animation:sway 4.5s ease-in-out infinite;transform-origin:50% 100%}
+.btn.red,.btn.teal{position:relative;overflow:hidden}
+.btn.red::after,.btn.teal::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4.5s ease-in-out infinite}
+.marquee{overflow:hidden;background:var(--turmeric);border-bottom:3px solid var(--ink);padding:12px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:34px;animation:slide 90s linear infinite;will-change:transform}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:var(--f-ta);font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;gap:34px}
+.marquee span::after{content:"";width:10px;height:10px;background:var(--kumkum);transform:rotate(45deg);display:block}
+.tile .art>*{animation:bob 5s ease-in-out infinite}
+.tile.t2 .art>*{animation-delay:-1.5s}.tile.t3 .art>*{animation-delay:-3s}
+.mini i{animation:twinkle 3s ease-in-out infinite}.mini i:nth-child(3n){animation-delay:-1s}.mini i:nth-child(4n+1){animation-delay:-2s}
+.rings b:first-child{animation:beat 3s ease-in-out infinite}.rings b:last-child{animation:beat 3s ease-in-out infinite -1.5s}
+.gems{animation:spin 24s linear infinite}
+.tile .art>.gems{animation:spin 24s linear infinite}
+.phead{overflow:hidden}
+.phead::after{content:"";position:absolute;right:max(24px,7%);top:50%;width:260px;height:260px;margin-top:-130px;border-radius:50%;pointer-events:none;opacity:.85;
+  background:repeating-conic-gradient(var(--kumkum) 0 10deg,var(--turmeric) 10deg 20deg,#fff 20deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 31%,#000 36%,transparent 37%,transparent 48%,#000 49%,#000 68%,transparent 69%);
+  mask:radial-gradient(circle,transparent 30%,#000 31%,#000 36%,transparent 37%,transparent 48%,#000 49%,#000 68%,transparent 69%);animation:spin 45s linear infinite}
+@media (max-width:760px){.phead::after{width:150px;height:150px;margin-top:-75px;opacity:.35}}
+.fact,.dcard,.flip,.chip{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--n,0)*55ms)}
+.dasha div{animation:pop .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--n,0)*70ms)}
+.antar span{animation:pop .5s both;animation-delay:calc(var(--n,0)*40ms)}
+@media (prefers-reduced-motion:reduce){.hero::before,.cloud,.marquee .track,.phead::after,.gems{animation:none!important}}

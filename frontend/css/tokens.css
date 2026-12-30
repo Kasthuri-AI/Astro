@@ -1,0 +1,15 @@
+/* Design tokens. Single light theme on purpose (festival daylight). */
+
+/* Layout: sticky temple-stripe nav, full-bleed 3D hero with a gopuram on a kolam floor,
+   then bright content bands. Single light look on purpose (festival daylight). */
+:root{
+  --paper:#FFFCF5; --ink:#17203A; --muted:#58617A; --line:#EADFCB;
+  --kumkum:#D4213D; --kumkum-d:#9E1228; --turmeric:#FFB400; --turmeric-l:#FFF0C2;
+  --peacock:#007C89; --peacock-d:#005A64; --peacock-l:#D6F2F1; --leaf:#2F9E62; --rose:#E94A80;
+  --card:#FFFFFF; --ok:#1E8E4E; --bad:#C4283C;
+  --f-display:"Marcellus","Hind Guntur",Georgia,serif;
+  --f-body:"Hind Guntur","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ta:"Noto Sans Telugu","Hind Guntur",system-ui,sans-serif;
+  --kavi:repeating-linear-gradient(90deg,#D4213D 0 12px,#FFFFFF 12px 24px);
+  color-scheme:light;
+}
