@@ -1,6 +1,4 @@
-cd C:\Users\ADMIN\Downloads\jothidam-kasthuri-integrated\jothidam
 
-@'
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "astro",
@@ -16,4 +14,3 @@ cd C:\Users\ADMIN\Downloads\jothidam-kasthuri-integrated\jothidam
     ]
   }
 }
-'@ | Set-Content -Path wrangler.jsonc -Encoding utf8
