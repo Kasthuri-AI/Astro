@@ -1,8 +1,19 @@
+cd C:\Users\ADMIN\Downloads\jothidam-kasthuri-integrated\jothidam
+
+@'
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "astro",
+  "main": "./worker.js",
   "compatibility_date": "2026-12-30",
+  "workers_dev": true,
   "assets": {
-    "directory": "./frontend"
+    "directory": "./frontend",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
   }
 }
+'@ | Set-Content -Path wrangler.jsonc -Encoding utf8
